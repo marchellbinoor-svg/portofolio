@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marchel Binoor — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #070a0f;
+    --bg-panel: #111823;
+    --bg-panel-2: #17202c;
+    --line: #263140;
+    --accent: #4dfcc7;
+    --accent-dim: #2fae87;
+    --link: #77aeff;
+    --text: #eef3f8;
+    --text-dim: #93a2b4;
+    --warn: #ffc369;
+    --wa: #2fe27a;
+    --ig1:#f77737; --ig2:#e1306c; --ig4:#833ab4;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;}
+  ::selection{background:var(--accent);color:#03130e;}
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:1100px;margin:0 auto;padding:0 28px;}
+
+  body::before{
+    content:'';position:fixed;inset:0;
+    background-image:
+      linear-gradient(rgba(77,252,199,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,252,199,0.03) 1px, transparent 1px);
+    background-size:42px 42px;pointer-events:none;z-index:1;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,10,15,0.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav .container{display:flex;align-items:center;justify-content:space-between;height:58px;}
+  .brand{font-family:var(--mono);font-weight:700;font-size:14px;color:var(--accent);letter-spacing:0.5px;display:flex;align-items:center;gap:8px;cursor:pointer;background:none;border:none;}
+  .brand::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 2s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  .navlinks{display:flex;gap:26px;font-family:var(--mono);font-size:12.5px;color:var(--text-dim);align-items:center;}
+  .navlinks button.navlink{transition:color .2s;background:none;border:none;font-family:var(--mono);font-size:12.5px;color:var(--text-dim);cursor:pointer;}
+  .navlinks button.navlink:hover{color:var(--accent);}
+  .navlinks a:focus-visible, .navlinks button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+  .navlinks span{color:var(--accent-dim);}
+  .nav-cta{background:var(--accent);color:#03130e !important;padding:8px 16px;border-radius:6px;font-weight:700;}
+  .page-dots{display:flex;gap:6px;align-items:center;margin-right:4px;}
+  .page-dots .dot{width:6px;height:6px;border-radius:50%;background:var(--line);transition:all .25s;cursor:pointer;}
+  .page-dots .dot.active{background:var(--accent);width:18px;border-radius:4px;}
+  @media (max-width:760px){.navlinks button.navlink{display:none;}}
+
+  /* ---------- PAGE WRAPPER / TRANSITIONS ---------- */
+  #pageWrap{position:relative;}
+  .page{
+    display:none;
+    opacity:0;
+    transform:translateX(24px);
+    transition:opacity .45s ease, transform .45s ease;
+  }
+  .page.active{
+    display:block;
+    opacity:1;
+    transform:translateX(0);
+  }
+  .page.leaving{
+    opacity:0;
+    transform:translateX(-24px);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:58px;overflow:hidden;}
+  #netCanvas{position:absolute;inset:0;z-index:0;opacity:0.5;}
+  .hero .container{position:relative;z-index:2;}
+  .prompt-line{font-family:var(--mono);font-size:13px;color:var(--text-dim);margin-bottom:18px;}
+  .prompt-line .p1{color:var(--accent);}
+  .prompt-line .p2{color:var(--link);}
+  #typed{color:var(--text);}
+  .cursor{display:inline-block;width:8px;height:16px;background:var(--accent);margin-left:2px;vertical-align:middle;animation:caret 1s steps(1) infinite;}
+  @keyframes caret{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+
+  h1.name{font-family:var(--mono);font-size:clamp(38px,7vw,84px);font-weight:800;line-height:1.02;color:#fff;letter-spacing:-1px;}
+  h1.name .hl{color:var(--accent);text-shadow:0 0 24px rgba(77,252,199,0.4);}
+  .role{font-family:var(--sans);font-size:clamp(16px,2.4vw,22px);color:var(--text-dim);margin-top:14px;max-width:640px;font-weight:500;}
+  .role b{color:var(--link);font-weight:600;}
+  .hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{font-family:var(--mono);font-size:13px;font-weight:500;padding:13px 22px;border-radius:6px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px;transition:all .2s;cursor:pointer;background:transparent;color:var(--text);}
+  .btn-primary{background:var(--accent);color:#03130e;border-color:var(--accent);font-weight:700;}
+  .btn-primary:hover{box-shadow:0 0 26px rgba(77,252,199,0.45);transform:translateY(-1px);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-wa{background:var(--wa);color:#04170c;border-color:var(--wa);font-weight:700;}
+  .btn-wa:hover{box-shadow:0 0 26px rgba(47,226,122,0.45);transform:translateY(-1px);}
+
+  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--text-dim);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;}
+  .scroll-hint .bar{width:1px;height:30px;background:linear-gradient(var(--accent),transparent);animation:scrolldown 1.6s infinite;}
+  @keyframes scrolldown{0%{opacity:0;transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0;transform:translateY(6px);}}
+
+  section{position:relative;z-index:2;padding:100px 0;}
+  .sec-label{font-family:var(--mono);font-size:12px;color:var(--accent);text-transform:lowercase;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+  .sec-label::after{content:'';flex:1;height:1px;background:var(--line);}
+  .sec-title{font-family:var(--mono);font-size:clamp(24px,3.4vw,34px);font-weight:700;color:#fff;margin-bottom:44px;}
+
+  /* ---------- ABOUT ---------- */
+  .term-window{background:var(--bg-panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 20px 60px -20px rgba(0,0,0,0.7);}
+  .term-bar{background:var(--bg-panel-2);padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);}
+  .term-dot{width:10px;height:10px;border-radius:50%;}
+  .term-bar .path{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--text-dim);}
+  .term-body{padding:30px;font-family:var(--sans);font-size:15px;line-height:1.85;color:var(--text);}
+  .term-body p{margin-bottom:16px;}
+  .term-body p:last-child{margin-bottom:0;}
+  .term-body .accent-txt{color:var(--accent);font-weight:600;}
+  .term-body .link-txt{color:var(--link);font-weight:600;}
+  .term-body .lead{font-family:var(--mono);font-size:12px;color:var(--warn);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:14px;display:block;}
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .stat-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:10px;padding:22px;text-align:left;}
+  .stat-card + .stat-card{margin-top:16px;}
+  .stat-num{font-family:var(--mono);font-size:26px;font-weight:800;color:var(--accent);}
+  .stat-label{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);margin-top:4px;text-transform:uppercase;letter-spacing:0.5px;line-height:1.5;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-panel{background:var(--bg-panel);border:1px solid var(--line);border-radius:10px;padding:32px;}
+  .skills-panel .file-line{font-family:var(--mono);font-size:13px;color:var(--text-dim);margin-bottom:20px;}
+  .skills-panel .file-line .b{color:var(--link);}
+  .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:800px){.skill-groups{grid-template-columns:1fr;}}
+  .skill-group h4{font-family:var(--mono);font-size:12px;color:var(--warn);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;}
+  .tag{display:inline-block;font-family:var(--mono);font-size:12.5px;background:var(--bg-panel-2);border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:5px;margin:0 6px 8px 0;transition:all .15s;}
+  .tag:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ---------- NEXT PAGE BANNER + PAGINATION CONTROLS ---------- */
+  .next-page-banner{
+    background:linear-gradient(135deg, rgba(77,252,199,0.08), rgba(119,174,255,0.08));
+    border:1px solid var(--line);border-radius:12px;padding:38px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  .next-page-banner .txt{max-width:520px;}
+  .next-page-banner h3{font-family:var(--mono);font-size:22px;color:#fff;margin-bottom:8px;}
+  .next-page-banner p{color:var(--text-dim);font-size:14px;}
+
+  .pager{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 0 60px;font-family:var(--mono);font-size:13px;
+  }
+  .pager .pg-btn{display:flex;align-items:center;gap:8px;color:var(--text-dim);cursor:pointer;transition:color .2s;background:none;border:none;font-family:var(--mono);font-size:13px;}
+  .pager .pg-btn:hover{color:var(--accent);}
+  .pager .pg-btn:disabled{opacity:0.3;cursor:default;}
+  .pager .pg-btn:disabled:hover{color:var(--text-dim);}
+  .pager .pg-status{color:var(--text-dim);font-size:12px;}
+  .pager .pg-status b{color:var(--accent);}
+
+  /* ---------- PROJECTS ---------- */
+  .page-head{padding:150px 0 50px;}
+  .page-head h1{font-family:var(--mono);font-size:clamp(30px,5vw,52px);color:#fff;font-weight:800;letter-spacing:-0.5px;}
+  .page-head p{color:var(--text-dim);margin-top:14px;max-width:560px;font-size:15px;}
+
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px;}
+  .proj-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .25s, box-shadow .25s, border-color .25s;}
+  .proj-card:hover{transform:translateY(-4px);border-color:var(--accent-dim);box-shadow:0 20px 50px -20px rgba(77,252,199,0.18);}
+  .browser-bar{background:var(--bg-panel-2);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);}
+  .browser-dots{display:flex;gap:6px;}
+  .browser-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);}
+  .url-bar{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:5px;font-family:var(--mono);font-size:11px;color:var(--text-dim);padding:5px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .status-chip{font-family:var(--mono);font-size:10px;font-weight:700;background:rgba(77,252,199,0.14);color:var(--accent);padding:3px 7px;border-radius:4px;white-space:nowrap;}
+  .proj-body{padding:22px;}
+  .proj-body h3{font-family:var(--mono);font-size:17px;color:#fff;margin-bottom:10px;}
+  .proj-body p{font-size:14px;color:var(--text-dim);line-height:1.65;margin-bottom:16px;}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .proj-tags span{font-family:var(--mono);font-size:10.5px;color:var(--link);background:rgba(119,174,255,0.12);padding:4px 8px;border-radius:4px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;padding:52px 40px;text-align:center;position:relative;overflow:hidden;}
+  .contact-panel .sec-label{justify-content:center;margin-bottom:18px;}
+  .contact-panel .sec-label::after{display:none;}
+  .contact-title{font-family:var(--mono);font-size:clamp(24px,4vw,38px);color:#fff;font-weight:800;margin-bottom:14px;}
+  .contact-sub{color:var(--text-dim);max-width:480px;margin:0 auto 34px;font-size:15px;}
+  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .clink{font-family:var(--mono);font-size:13.5px;border:1px solid var(--line);padding:16px 24px;border-radius:10px;display:flex;align-items:center;gap:12px;transition:all .2s;min-width:220px;justify-content:flex-start;}
+  .clink:hover{transform:translateY(-2px);}
+  .clink .icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .clink .lbl{color:var(--text-dim);font-size:10px;text-transform:uppercase;letter-spacing:0.4px;}
+  .clink .val{color:#fff;font-weight:600;}
+  .clink-wa{background:rgba(47,226,122,0.08);border-color:rgba(47,226,122,0.3);}
+  .clink-wa .icon{background:var(--wa);color:#04170c;}
+  .clink-wa:hover{border-color:var(--wa);box-shadow:0 12px 30px -12px rgba(47,226,122,0.4);}
+  .clink-ig{background:rgba(225,48,108,0.08);border-color:rgba(225,48,108,0.3);}
+  .clink-ig .icon{background:linear-gradient(135deg,var(--ig1),var(--ig2),var(--ig4));color:#fff;}
+  .clink-ig:hover{border-color:var(--ig2);box-shadow:0 12px 30px -12px rgba(225,48,108,0.4);}
+  .clink-mail{background:rgba(119,174,255,0.08);border-color:rgba(119,174,255,0.3);}
+  .clink-mail .icon{background:var(--link);color:#04101f;}
+  .clink-mail:hover{border-color:var(--link);box-shadow:0 12px 30px -12px rgba(119,174,255,0.4);}
+
+  footer{padding:28px 0;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--text-dim);border-top:1px solid var(--line);position:relative;z-index:2;}
+  footer .accent{color:var(--accent);}
+
+  .fade-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .fade-up.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <button class="brand" onclick="goToPage(1)">marchel<span style="color:var(--text-dim)">@</span>portfolio</button>
+    <div class="navlinks">
+      <div class="page-dots">
+        <div class="dot active" data-dot="1" onclick="goToPage(1)"></div>
+        <div class="dot" data-dot="2" onclick="goToPage(2)"></div>
+      </div>
+      <button class="navlink" onclick="goToPage(1)"><span>01.</span> about</button>
+      <button class="navlink" onclick="goToPage(1, 'skills')"><span>02.</span> stack</button>
+      <button class="navlink" onclick="goToPage(2)"><span>03.</span> projects & contact</button>
+      <a href="https://wa.me/62895360987737" target="_blank" rel="noopener" class="nav-cta">chat wa →</a>
+    </div>
+  </div>
+</nav>
+
+<div id="pageWrap">
+
+  <!-- ================= PAGE 1 ================= -->
+  <div class="page active" id="page-1">
+
+    <section class="hero">
+      <canvas id="netCanvas"></canvas>
+      <div class="container">
+        <div class="prompt-line"><span class="p1">marchel@dev</span>:<span class="p2">~</span>$ <span id="typed"></span><span class="cursor"></span></div>
+        <h1 class="name">Marchel<br><span class="hl">Binoor</span></h1>
+        <p class="role">Web Developer yang membangun <b>website kecil bertarget</b> — landing page, halaman promosi, dan link hub yang dirancang buat nge-drive traffic dari Instagram, TikTok, dan media sosial lain ke satu tempat.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="goToPage(2)">→ lihat_project</button>
+          <a href="https://wa.me/62895360987737" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+          <button class="btn btn-ghost" onclick="goToPage(2, 'contact')">hubungi_saya</button>
+        </div>
+      </div>
+      <div class="scroll-hint"><div class="bar"></div>scroll</div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="sec-label">01 — profil</div>
+        <h2 class="sec-title">whoami</h2>
+        <div class="about-grid fade-up">
+          <div class="term-window">
+            <div class="term-bar">
+              <div class="term-dot" style="background:#f2585a"></div>
+              <div class="term-dot" style="background:#ffc369"></div>
+              <div class="term-dot" style="background:#4dfcc7"></div>
+              <div class="path">about.txt</div>
+            </div>
+            <div class="term-body">
+              <span class="lead">// mengapa harus saya</span>
+              <p>Di media sosial, <span class="accent-txt">satu link menentukan apakah promosi kamu berujung closing atau cuma numpang lewat</span>. Saya membangun website yang jadi jembatan itu — cepat dibuka, enak dilihat, dan langsung mengarahkan pengunjung ke tindakan yang kamu mau: chat, follow, checkout, atau daftar.</p>
+              <p>Fokus saya spesifik: <span class="link-txt">landing page untuk iklan media sosial</span> dan <span class="link-txt">link-in-bio</span> yang dirancang buat performa, bukan sekadar tampil bagus. Setiap detail — dari kecepatan loading sampai posisi tombol CTA — dipikirkan supaya traffic yang susah payah kamu dapatkan dari konten atau ads, tidak terbuang sia-sia.</p>
+              <p>Kalau kamu sedang membangun brand, jualan lewat sosial media, atau butuh satu halaman profesional yang mewakili diri/bisnismu di internet — ini yang saya kerjakan setiap hari.</p>
+            </div>
+          </div>
+          <div>
+            <div class="stat-card">
+              <div class="stat-num">01</div>
+              <div class="stat-label">Spesialisasi · Website Promosi & Iklan Medsos</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">⚡</div>
+              <div class="stat-label">Prioritas · Loading Cepat, Konversi Tinggi</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">IG</div>
+              <div class="stat-label">Terbiasa Kerja Bareng Alur Promosi Sosmed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="sec-label">02 — kemampuan</div>
+        <h2 class="sec-title">stack.json</h2>
+        <div class="skills-panel fade-up">
+          <div class="file-line"><span class="b">$</span> cat stack.json <span style="color:var(--text-dim)">// tools yang biasa dipakai</span></div>
+          <div class="skill-groups">
+            <div class="skill-group">
+              <h4>Frontend</h4>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Responsive UI</span>
+            </div>
+            <div class="skill-group">
+              <h4>Fokus Proyek</h4>
+              <span class="tag">Landing Page</span>
+              <span class="tag">Link-in-Bio</span>
+              <span class="tag">Halaman Promosi</span>
+              <span class="tag">Ad Redirect Page</span>
+            </div>
+            <div class="skill-group">
+              <h4>Lainnya</h4>
+              <span class="tag">Deployment</span>
+              <span class="tag">SEO Dasar</span>
+              <span class="tag">Social Media Integration</span>
+              <span class="tag">UI Cepat & Ringan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="next-page-banner fade-up">
+          <div class="txt">
+            <div class="sec-label" style="margin-bottom:6px;">selanjutnya</div>
+            <h3>Lihat semua proyek & cara menghubungi saya →</h3>
+            <p>Detail proyek, link live, dan kontak langsung (WhatsApp & Instagram) ada di halaman berikutnya.</p>
+          </div>
+          <button class="btn btn-primary" onclick="goToPage(2)">buka_halaman_2 →</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="pager">
+        <button class="pg-btn" disabled>← sebelumnya</button>
+        <div class="pg-status">halaman <b>1</b> / 2</div>
+        <button class="pg-btn" onclick="goToPage(2)">selanjutnya →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= PAGE 2 ================= -->
+  <div class="page" id="page-2">
+
+    <div class="container page-head">
+      <div class="sec-label">halaman 2</div>
+      <h1>./projects &amp; contact</h1>
+      <p>Kumpulan proyek website kecil yang pernah saya bangun, dan cara tercepat buat menghubungi saya kalau kamu punya ide project.</p>
+    </div>
+
+    <section id="projects">
+      <div class="container">
+        <div class="sec-label">03 — proyek</div>
+        <h2 class="sec-title">./projects --list</h2>
+        <div class="projects fade-up">
+
+          <div class="proj-card">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="url-bar">linkhub.marchel.dev</div>
+              <div class="status-chip">LIVE</div>
+            </div>
+            <div class="proj-body">
+              <h3>Link Hub Promosi</h3>
+              <p>Halaman "satu link" gaya link-in-bio untuk menampung semua promosi Instagram/TikTok dalam satu landing page yang ringan dan cepat diakses.</p>
+              <div class="proj-tags"><span>HTML/CSS</span><span>JS</span><span>Mobile-first</span></div>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="url-bar">promo.launchpage.id</div>
+              <div class="status-chip">200 OK</div>
+            </div>
+            <div class="proj-body">
+              <h3>Landing Page Iklan Sosmed</h3>
+              <p>Halaman promosi kecil yang dirancang khusus buat menampung traffic dari iklan media sosial, lengkap dengan call-to-action dan tracking link.</p>
+              <div class="proj-tags"><span>CTA Design</span><span>UI Cepat</span><span>Tracking Link</span></div>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="url-bar">bio.unkwnsomeone.co</div>
+              <div class="status-chip">LIVE</div>
+            </div>
+            <div class="proj-body">
+              <h3>Personal Bio Page</h3>
+              <p>Website profil pribadi mini yang menggabungkan link sosial media, portofolio singkat, dan kontak dalam satu halaman elegan.</p>
+              <div class="proj-tags"><span>Personal Branding</span><span>Responsive</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel fade-up">
+          <div class="sec-label">04 — kontak</div>
+          <div class="contact-title">Mari bikin sesuatu bareng.</div>
+          <p class="contact-sub">Terbuka untuk project website kecil, halaman promosi, atau kolaborasi lainnya. Kontak paling cepat lewat WhatsApp.</p>
+          <div class="contact-links">
+            <a class="clink clink-wa" href="https://wa.me/62895360987737" target="_blank" rel="noopener">
+              <div class="icon">💬</div>
+              <div><div class="lbl">whatsapp</div><div class="val">0895 3609 87737</div></div>
+            </a>
+            <a class="clink clink-ig" href="https://www.instagram.com/unkwnsomeone?igsh=MW1vdGloZ2h1dXBwdw==" target="_blank" rel="noopener">
+              <div class="icon">📷</div>
+              <div><div class="lbl">instagram</div><div class="val">@unkwnsomeone</div></div>
+            </a>
+            <a class="clink clink-mail" href="mailto:marchel.bmaulana@gmail.com">
+              <div class="icon">✉️</div>
+              <div><div class="lbl">email</div><div class="val">marchel.bmaulana@gmail.com</div></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="pager">
+        <button class="pg-btn" onclick="goToPage(1)">← sebelumnya</button>
+        <div class="pg-status">halaman <b>2</b> / 2</div>
+        <button class="pg-btn" disabled>selanjutnya →</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">© 2026 Marchel Binoor — built with <span class="accent">HTML</span> & <span class="accent">curiosity</span></div>
+</footer>
+
+<script>
+// ---- Page switching (single-file "next page" system) ----
+let currentPage = 1;
+function goToPage(n, scrollToId){
+  if(n === currentPage){
+    if(scrollToId){ document.getElementById(scrollToId)?.scrollIntoView({behavior:'smooth'}); }
+    return;
+  }
+  const outgoing = document.getElementById('page-' + currentPage);
+  const incoming = document.getElementById('page-' + n);
+  outgoing.classList.add('leaving');
+  setTimeout(()=>{
+    outgoing.classList.remove('active','leaving');
+    incoming.classList.add('active');
+    window.scrollTo({top:0, behavior:'instant'});
+    document.querySelectorAll('.page-dots .dot').forEach(d=>d.classList.remove('active'));
+    document.querySelector('.page-dots .dot[data-dot="'+n+'"]').classList.add('active');
+    currentPage = n;
+    if(scrollToId){
+      setTimeout(()=>document.getElementById(scrollToId)?.scrollIntoView({behavior:'smooth'}), 80);
+    }
+    refreshObserver();
+  }, 260);
+}
+
+// ---- Typing effect ----
+const typedEl = document.getElementById('typed');
+const phrases = ['whoami', 'ls skills/', 'cat about.txt'];
+let pIndex = 0, cIndex = 0, deleting = false;
+function typeLoop(){
+  const current = phrases[pIndex];
+  if(!deleting){
+    cIndex++;
+    typedEl.textContent = current.slice(0, cIndex);
+    if(cIndex === current.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
+  } else {
+    cIndex--;
+    typedEl.textContent = current.slice(0, cIndex);
+    if(cIndex === 0){ deleting = false; pIndex = (pIndex + 1) % phrases.length; }
+  }
+  setTimeout(typeLoop, deleting ? 40 : 80);
+}
+typeLoop();
+
+// ---- Network canvas (signature element) ----
+const canvas = document.getElementById('netCanvas');
+const ctx = canvas.getContext('2d');
+let w, h, nodes = [];
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){ w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; }
+window.addEventListener('resize', resize);
+function initNodes(){
+  const count = Math.min(46, Math.floor((w*h)/28000));
+  nodes = Array.from({length: count}, () => ({
+    x: Math.random()*w, y: Math.random()*h,
+    vx: (Math.random()-0.5)*0.25, vy: (Math.random()-0.5)*0.25,
+    r: Math.random()*1.6+1
+  }));
+}
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(let i=0;i<nodes.length;i++){
+    const n = nodes[i];
+    if(!prefersReduced){ n.x += n.vx; n.y += n.vy; if(n.x<0||n.x>w) n.vx*=-1; if(n.y<0||n.y>h) n.vy*=-1; }
+    for(let j=i+1;j<nodes.length;j++){
+      const m = nodes[j];
+      const dx=n.x-m.x, dy=n.y-m.y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<140){
+        ctx.strokeStyle = `rgba(77,252,199,${(1-dist/140)*0.2})`;
+        ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(n.x,n.y); ctx.lineTo(m.x,m.y); ctx.stroke();
+      }
+    }
+  }
+  for(const n of nodes){
+    ctx.fillStyle='rgba(77,252,199,0.8)';
+    ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill();
+  }
+  if(!prefersReduced) requestAnimationFrame(draw);
+}
+function setupCanvas(){ resize(); initNodes(); draw(); }
+setupCanvas();
+
+// ---- Scroll reveal ----
+let observer;
+function refreshObserver(){
+  document.querySelectorAll('.fade-up').forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight * 0.9) el.classList.add('visible');
+  });
+}
+observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.15});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
