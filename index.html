@@ -218,7 +218,7 @@
       <button class="navlink" onclick="goToPage(1)"><span>01.</span> about</button>
       <button class="navlink" onclick="goToPage(1, 'skills')"><span>02.</span> stack</button>
       <button class="navlink" onclick="goToPage(2)"><span>03.</span> projects & contact</button>
-      <a href="https://wa.me/62895360987737" target="_blank" rel="noopener" class="nav-cta">chat wa →</a>
+      <a href="https://wa.me/62895360987737" target="_blank" rel="noopener" class="nav-cta">WhatsApp →</a>
     </div>
   </div>
 </nav>
@@ -246,7 +246,7 @@
     <section id="about">
       <div class="container">
         <div class="sec-label">01 — profil</div>
-        <h2 class="sec-title">whoami</h2>
+        <h2 class="sec-title">About</h2>
         <div class="about-grid fade-up">
           <div class="term-window">
             <div class="term-bar">
@@ -317,7 +317,7 @@
       <div class="container">
         <div class="next-page-banner fade-up">
           <div class="txt">
-            <div class="sec-label" style="margin-bottom:6px;">selanjutnya</div>
+            <div class="sec-label" style="margin-bottom:6px;">next page</div>
             <h3>Lihat semua proyek & cara menghubungi saya →</h3>
             <p>Detail proyek, link live, dan kontak langsung (WhatsApp & Instagram) ada di halaman berikutnya.</p>
           </div>
@@ -328,9 +328,9 @@
 
     <div class="container">
       <div class="pager">
-        <button class="pg-btn" disabled>← sebelumnya</button>
-        <div class="pg-status">halaman <b>1</b> / 2</div>
-        <button class="pg-btn" onclick="goToPage(2)">selanjutnya →</button>
+        <button class="pg-btn" disabled>← back</button>
+        <div class="pg-status">page <b>1</b> / 2</div>
+        <button class="pg-btn" onclick="goToPage(2)">next page →</button>
       </div>
     </div>
 
@@ -420,9 +420,9 @@
 
     <div class="container">
       <div class="pager">
-        <button class="pg-btn" onclick="goToPage(1)">← sebelumnya</button>
-        <div class="pg-status">halaman <b>2</b> / 2</div>
-        <button class="pg-btn" disabled>selanjutnya →</button>
+        <button class="pg-btn" onclick="goToPage(1)">← back</button>
+        <div class="pg-status">page>2</b> / 2</div>
+        <button class="pg-btn" disabled>next  →</button>
       </div>
     </div>
 
@@ -461,7 +461,7 @@ function goToPage(n, scrollToId){
 
 // ---- Typing effect ----
 const typedEl = document.getElementById('typed');
-const phrases = ['whoami', 'ls skills/', 'cat about.txt'];
+const phrases = ['about', 'ls skills/', 'cat about.txt'];
 let pIndex = 0, cIndex = 0, deleting = false;
 function typeLoop(){
   const current = phrases[pIndex];
